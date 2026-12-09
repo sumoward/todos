@@ -16,7 +16,8 @@ end
 
 describe Todo, "#complete!" do
   it "update completed at" do
-    todo = Todo.create!(completed_at: nil)
+    user = User.create!(email: "person@example.com", password: "a long test password")
+    todo = user.todos.create!(title: "Buy Milk", completed_at: nil)
 
     todo.complete!
 
@@ -28,7 +29,8 @@ end
 
 describe Todo, "#incomplete!" do
   it "set completed at to nil" do
-    todo = Todo.create!(completed_at: Time.current)
+    user = User.create!(email: "person@example.com", password: "a long test password")
+    todo = user.todos.create!(title: "Buy Milk", completed_at: Time.current)
     todo.mark_incomplete!
     todo.reload
     expect(todo).not_to be_completed

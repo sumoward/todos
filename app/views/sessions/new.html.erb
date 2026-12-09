@@ -1,5 +1,11 @@
-<%= form_for :session, url: sessions_path do |form| %>
-    <%= form.label :email %>
-    <%= form.text_field :email %>
-    <%= form.submit "Sign in" %>
+<h2>Sign in</h2>
+
+<%= form_with scope: :session, url: session_path do |form| %>
+  <%= form.label :email %>
+  <%= form.email_field :email, value: @email, autocomplete: "email", required: true %>
+  <%= form.label :password %>
+  <%= form.password_field :password, autocomplete: "current-password", required: true %>
+  <%= form.submit "Sign in" %>
 <% end %>
+
+<p><%= link_to "Create an account", new_registration_path %></p>
