@@ -1,6 +1,6 @@
 class TodosController < ApplicationController
 
-  before_filter :authenticate
+  before_action :authenticate
 
   def index
     @todos = current_user.todos
