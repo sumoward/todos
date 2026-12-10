@@ -1,6 +1,0 @@
-== README
-
-Upcase Rails and rspec Tutorial
-
-https://thoughtbot.com/upcase/test-driven-rails
-
