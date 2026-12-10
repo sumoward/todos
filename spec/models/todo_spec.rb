@@ -33,4 +33,17 @@ describe Todo, "#incomplete!" do
     todo.reload
     expect(todo).not_to be_completed
   end
+
+  it "toggles completion for a restored legacy todo without revalidating its title" do
+    user = User.create!(email: "person@example.com", password: "a long test password")
+    Todo.insert!({ title: "", user_id: user.id })
+    todo = user.todos.sole
+
+    todo.complete!
+    expect(todo.reload).to be_completed
+
+    todo.mark_incomplete!
+    expect(todo.reload).not_to be_completed
+    expect(todo.title).to eq("")
+  end
   end

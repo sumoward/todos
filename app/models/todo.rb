@@ -12,6 +12,6 @@ class Todo < ApplicationRecord
   end
 
   def mark_incomplete!
-    update!(completed_at: nil)
+    update_column(:completed_at, nil, touch: true)
   end
 end
