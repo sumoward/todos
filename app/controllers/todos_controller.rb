@@ -8,7 +8,7 @@ class TodosController < ApplicationController
   end
 
   def create
-    @todo = current_user.todos.build(params.expect(todo: [:title]))
+    @todo = current_user.todos.build(params.expect(todo: [ :title ]))
     if @todo.save
       redirect_to root_path, status: :see_other
     else

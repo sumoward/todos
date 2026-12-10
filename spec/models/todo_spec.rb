@@ -9,9 +9,7 @@ describe Todo, "#completed" do
   it "returns false if completed at is nil" do
     todo = Todo.new(completed_at: nil)
     expect(todo).not_to be_completed
-
   end
-
 end
 
 describe Todo, "#complete!" do

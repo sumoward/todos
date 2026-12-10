@@ -11,7 +11,7 @@ Install the Ruby version in `.ruby-version` and the Bundler version under
 you may also need a compiler and SQLite development headers.
 
 ```sh
-bin/setup
+bin/setup --skip-server
 bin/rails server
 ```
 
@@ -23,13 +23,17 @@ database, JavaScript runtime, or email service is required.
 ```sh
 RAILS_ENV=test bin/rails db:prepare
 bundle exec rspec
+bundle exec rubocop
 bundle exec brakeman --no-pager
 bundle exec bundler-audit check --update
 ```
 
 CI runs these checks and verifies that production assets compile.
 
-## Upgrade from the Rails 4 tutorial
+If your shell exports `DATABASE_URL`, unset it before running local checks;
+it overrides `config/database.yml`.
+
+## Upgrade from the email-only version
 
 Back up your SQLite database, then run `bin/rails db:migrate` in the same
 environment that uses it (set `RAILS_ENV=production` for a production database).

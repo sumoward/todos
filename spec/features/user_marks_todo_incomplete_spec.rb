@@ -12,5 +12,4 @@ feature "User completes todo" do
     expect(page).not_to display_completed_todo 'Buy Milk'
     expect(page).to display_todo 'Buy Milk'
   end
-
 end

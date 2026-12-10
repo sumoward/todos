@@ -53,7 +53,7 @@ RSpec.describe "Todo ownership", type: :request do
 
   it "does not grant access to legacy rows when someone registers the same email" do
     user_email = "legacy@example.com"
-    legacy = Todo.insert!({ title: "Legacy todo", email: user_email }, returning: [:id])
+    legacy = Todo.insert!({ title: "Legacy todo", email: user_email }, returning: [ :id ])
     post registration_path, params: { user: { email: user_email, password: Features::PASSWORD } }
     expect(response).to redirect_to(root_path)
 

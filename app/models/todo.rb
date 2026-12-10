@@ -1,4 +1,4 @@
-class Todo < ActiveRecord::Base
+class Todo < ApplicationRecord
   belongs_to :user
   normalizes :title, with: ->(title) { title.strip }
   validates :title, presence: true, length: { maximum: 255 }
