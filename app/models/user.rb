@@ -5,5 +5,5 @@ class User < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
   validates :email, presence: true, uniqueness: true,
     length: { maximum: 254 }, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :password, length: { minimum: 12 }, if: -> { password.present? }
+  validates :password, presence: true, length: { minimum: 12 }, if: -> { !password.nil? }
 end

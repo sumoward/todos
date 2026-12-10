@@ -14,4 +14,15 @@ RSpec.describe User do
     expect(user).not_to be_valid
     expect(user.errors).to include(:email, :password)
   end
+
+  it "rejects whitespace-only passwords, even at the minimum length" do
+    user = User.new(email: "person@example.com", password: "   ")
+
+    expect(user).not_to be_valid
+    expect(user.errors.of_kind?(:password, :too_short)).to be(true)
+
+    user.password = " " * 12
+    expect(user).not_to be_valid
+    expect(user.errors.of_kind?(:password, :blank)).to be(true)
+  end
 end
