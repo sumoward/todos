@@ -2,6 +2,8 @@
 
 # Ignore bundler config.
 /.bundle
+/vendor/bundle
+/.idea/
 
 # Ignore the default SQLite database.
 /db/*.sqlite3
@@ -23,4 +25,5 @@ capybara-*.html
 
 # Ignore master key / credentials and local env files.
 /config/master.key
-.env
+/config/credentials/*.key
+.env*

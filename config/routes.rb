@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
-  root to: "todos#index"
+  root "todos#index"
 
-  resources :todos, only: [:index, :new, :create] do
-    resource :completion, only: [:create, :destroy]
+  resources :todos, only: %i[index new create] do
+    resource :completion, only: %i[create destroy]
   end
-  resources :sessions, only: [:new, :create]
+  resource :session, only: %i[new create destroy]
+  resource :registration, only: %i[new create]
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
 end

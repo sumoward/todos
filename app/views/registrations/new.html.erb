@@ -1,0 +1,15 @@
+<h2>Create an account</h2>
+
+<%= render "shared/form_errors", record: @user %>
+
+<%= form_with model: @user, url: registration_path do |form| %>
+  <%= form.label :email %>
+  <%= form.email_field :email, autocomplete: "email", maxlength: 254, required: true %>
+  <%= form.label :password %>
+  <%= form.password_field :password, autocomplete: "new-password", minlength: 12, required: true,
+    aria: { describedby: "password-hint" } %>
+  <small id="password-hint">Use at least 12 characters and at most 72 bytes.</small>
+  <%= form.submit "Create account" %>
+<% end %>
+
+<p><%= link_to "Back to sign in", new_session_path %></p>

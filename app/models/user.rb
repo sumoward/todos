@@ -1,15 +1,9 @@
-class User
+class User < ApplicationRecord
+  has_secure_password
+  has_many :todos, dependent: :destroy
 
-
-  def initialize(email)
-    @email = email
-  end
-
-  def todos
-    Todo.where(email: @email)
-  end
-
-  def signed_in?
-    @email.present?
-  end
+  normalizes :email, with: ->(email) { email.strip.downcase }
+  validates :email, presence: true, uniqueness: true,
+    length: { maximum: 254 }, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :password, presence: true, length: { minimum: 12 }, if: -> { !password.nil? }
 end

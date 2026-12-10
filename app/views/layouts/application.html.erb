@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Todos</title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  <%= stylesheet_link_tag :app %>
+  <%= stylesheet_link_tag "application" %>
 </head>
 <body>
-<h1>Todos</h1>
-<%= yield %>
-
+  <main>
+    <header>
+      <h1>Todos</h1>
+      <% if current_user %>
+        <%= button_to "Sign out", session_path, method: :delete %>
+      <% end %>
+    </header>
+    <% if flash[:alert] %>
+      <p role="alert"><%= flash[:alert] %></p>
+    <% end %>
+    <%= yield %>
+  </main>
 </body>
 </html>

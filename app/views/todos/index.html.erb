@@ -1,16 +1,19 @@
-<%= link_to 'Add a new Todo', new_todo_path %>
-<ul class="todos">
-  <% @todos.each do |todo| %>
-      <li class="<%= 'completed' if todo.completed? %>">
-        <%= todo.title %>
+<%= link_to "Add a new Todo", new_todo_path %>
+
+<% if @todos.empty? %>
+  <p>No todos yet.</p>
+<% else %>
+  <ul class="todos">
+    <% @todos.each do |todo| %>
+      <li class="<%= "completed" if todo.completed? %>">
         <% if todo.completed? %>
-
-        <%= button_to "Mark incomplete", todo_completion_path(todo), method: :delete %>
+          <s><%= todo.title %></s>
+          <%= button_to "Mark incomplete", todo_completion_path(todo), method: :delete %>
         <% else %>
-
-        <%= button_to "Mark complete", todo_completion_path(todo) %>
-         <% end %>
-
-  </li>
-  <% end %>
-</ul>
+          <span><%= todo.title %></span>
+          <%= button_to "Mark complete", todo_completion_path(todo) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
