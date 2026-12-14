@@ -57,3 +57,14 @@ identifiers, not verified identities. There is no password recovery. Sign-in
 and registration are rate-limited per IP in the process's cache; use a shared
 cache and appropriate proxy settings before running multiple processes or
 exposing the app broadly.
+
+## Documentation
+
+- [Wiki seed pages](wiki/Home.md) in this repository (to be published to the GitHub wiki)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
